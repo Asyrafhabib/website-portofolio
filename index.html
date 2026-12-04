@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Retro Portfolio [SYS_ACTIVE]</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Google Fonts: VT323 for body, Press Start 2P for headings -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Retro CRT Overlay -->
+    <div class="crt-overlay"></div>
+
+    <!-- Custom Block Cursor -->
+    <div class="cursor"></div>
+
+    <!-- WebGL Background -->
+    <canvas id="webgl-canvas"></canvas>
+
+    <!-- Main Content wrapper for Lenis smooth scroll -->
+    <div id="smooth-wrapper">
+        <div id="smooth-content">
+            
+            <!-- Navbar -->
+            <nav class="navbar">
+                <div class="logo">SYS.OP >_</div>
+                <div class="menu-links">
+                    <a href="#about" class="hover-target">[ABOUT]</a>
+                    <a href="#projects" class="hover-target">[WORK]</a>
+                    <a href="#contact" class="hover-target">[CONTACT]</a>
+                </div>
+            </nav>
+
+            <!-- Hero Section -->
+            <section class="hero" id="home">
+                <div class="hero-content">
+                    <h1 class="hero-title">
+                        <span class="line"><span class="word">CREATIVE</span></span>
+                        <span class="line"><span class="word">DEVELOPER</span></span>
+                    </h1>
+                    <p class="hero-subtitle">> Loading profile...<br>> Status: ONLINE<br>> Crafting digital experiences through motion and code.</p>
+                </div>
+                <div class="scroll-indicator">
+                    <span>PRESS [SCROLL] TO CONTINUE</span>
+                </div>
+            </section>
+
+            <!-- About Section -->
+            <section class="about" id="about">
+                <div class="about-container">
+                    <h2 class="about-text split-text">
+                        > I BUILD RETRO INTERFACES THAT BRIDGE THE GAP BETWEEN NOSTALGIA AND MODERN TECH. FOCUS ON VIBES.
+                    </h2>
+                </div>
+            </section>
+
+            <!-- Projects Section -->
+            <section class="projects" id="projects">
+                <div class="projects-header">
+                    <h2 class="section-title">C:\DIR\WORKS></h2>
+                </div>
+                
+                <div class="project-list">
+                    <div class="project-item">
+                        <div class="project-image-wrapper hover-target">
+                            <!-- Image with a filter to look a bit retro -->
+                            <img src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&w=2564&auto=format&fit=crop" alt="Project 1" class="project-image">
+                        </div>
+                        <div class="project-info">
+                            <h3>01. ABSTRACT_SPACE</h3>
+                            <p>SYS / WEBGL / CONCEPT</p>
+                        </div>
+                    </div>
+
+                    <div class="project-item">
+                        <div class="project-image-wrapper hover-target">
+                            <img src="https://images.unsplash.com/photo-1550745165-9bc0b252726f?q=80&w=2000&auto=format&fit=crop" alt="Project 2" class="project-image">
+                        </div>
+                        <div class="project-info">
+                            <h3>02. RETRO_INTERFACE</h3>
+                            <p>SYS / UI / MOTION</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Contact Section -->
+            <section class="contact" id="contact">
+                <div class="contact-content">
+                    <h2 class="contact-title">INITIATE_CONTACT</h2>
+                    <a href="mailto:hello@example.com" class="contact-email hover-target">> hello@example.com_</a>
+                </div>
+                <footer class="footer">
+                    <p>SYSTEM HALTED. &copy; 1985-2026. EOF.</p>
+                </footer>
+            </section>
+
+        </div>
+    </div>
+
+    <!-- Libraries -->
+    <!-- GSAP -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    <!-- SplitType for Text splitting -->
+    <script src="https://unpkg.com/split-type"></script>
+    <!-- Lenis for Smooth Scroll -->
+    <script src="https://unpkg.com/@studio-freight/lenis@1.0.39/dist/lenis.min.js"></script>
+    <!-- Three.js -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+    <!-- Custom Scripts -->
+    <script src="js/webgl.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>

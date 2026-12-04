@@ -1,0 +1,326 @@
+:root {
+    --bg-color: #020202; /* Very dark, almost black */
+    --text-color: #00ff41; /* Hacker Green */
+    --accent: #ff00ff; /* Synthwave Magenta */
+    --cyan: #00ffff; /* Synthwave Cyan */
+    
+    --font-heading: 'Press Start 2P', cursive;
+    --font-body: 'VT323', monospace;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    font-family: var(--font-body);
+    font-size: 1.5rem;
+    overflow-x: hidden;
+    cursor: none; /* Hide default cursor */
+}
+
+/* CRT Screen Effect Overlay */
+.crt-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    pointer-events: none;
+    z-index: 10000;
+    background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06));
+    background-size: 100% 4px, 3px 100%;
+    box-shadow: inset 0 0 100px rgba(0,0,0,0.9);
+}
+
+.crt-overlay::after {
+    content: " ";
+    display: block;
+    position: absolute;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    right: 0;
+    background: rgba(18, 16, 16, 0.1);
+    opacity: 0;
+    z-index: 10000;
+    pointer-events: none;
+    animation: flicker 0.15s infinite;
+}
+
+@keyframes flicker {
+    0% { opacity: 0.02; }
+    50% { opacity: 0.05; }
+    100% { opacity: 0.02; }
+}
+
+/* Custom Cursor - Blocky Terminal Cursor */
+.cursor {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 15px;
+    height: 25px;
+    background-color: var(--text-color);
+    pointer-events: none;
+    z-index: 9999;
+    transform: translate(0, -50%);
+    box-shadow: 0 0 10px var(--text-color);
+    animation: cursorBlink 1s infinite step-end;
+}
+
+.cursor-hover .cursor {
+    background-color: var(--accent);
+    box-shadow: 0 0 15px var(--accent);
+    animation: none;
+}
+
+@keyframes cursorBlink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0; }
+}
+
+/* WebGL Canvas */
+#webgl-canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: -1; 
+    pointer-events: none;
+}
+
+/* Layout Utilities */
+section {
+    position: relative;
+    width: 100%;
+    padding: 0 5vw;
+}
+
+/* Text Selection Glow */
+::selection {
+    background: var(--text-color);
+    color: var(--bg-color);
+}
+
+/* Navbar */
+.navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    padding: 2rem 5vw;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 100;
+    text-shadow: 0 0 5px var(--text-color);
+}
+
+.logo {
+    font-family: var(--font-heading);
+    font-size: 1rem;
+    color: var(--text-color);
+}
+
+.menu-links {
+    display: flex;
+    gap: 2rem;
+}
+
+.menu-links a {
+    color: var(--text-color);
+    text-decoration: none;
+    font-size: 1.5rem;
+}
+
+.menu-links a:hover {
+    color: var(--accent);
+    text-shadow: 0 0 10px var(--accent);
+}
+
+/* Hero Section */
+.hero {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.hero-content {
+    margin-top: 10vh;
+}
+
+.hero-title {
+    font-family: var(--font-heading);
+    font-size: clamp(2rem, 5vw, 6rem);
+    line-height: 1.5;
+    text-shadow: 2px 2px 0px var(--accent), -2px -2px 0px var(--cyan);
+}
+
+.hero-title .line {
+    display: block;
+    overflow: hidden; 
+}
+
+.hero-title .word {
+    display: inline-block;
+    visibility: hidden; /* For GSAP step reveal */
+}
+
+.hero-subtitle {
+    margin-top: 2rem;
+    font-size: 1.5rem;
+    max-width: 600px;
+    color: var(--text-color);
+    text-shadow: 0 0 5px var(--text-color);
+    opacity: 0;
+}
+
+.scroll-indicator {
+    position: absolute;
+    bottom: 5vh;
+    left: 5vw;
+    font-family: var(--font-heading);
+    font-size: 0.8rem;
+    opacity: 0;
+    animation: blinkText 1.5s infinite step-end;
+}
+
+@keyframes blinkText {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0; }
+}
+
+/* About Section */
+.about {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.about-container {
+    max-width: 1200px;
+}
+
+.about-text {
+    font-family: var(--font-body);
+    font-size: clamp(2rem, 4vw, 3.5rem);
+    text-shadow: 0 0 8px var(--text-color);
+    line-height: 1.2;
+}
+
+.about-text .char {
+    opacity: 0; /* Will be animated by GSAP */
+}
+
+/* Projects Section */
+.projects {
+    padding-top: 20vh;
+    padding-bottom: 20vh;
+}
+
+.section-title {
+    font-family: var(--font-heading);
+    font-size: 1.5rem;
+    margin-bottom: 10vh;
+    text-shadow: 0 0 5px var(--text-color);
+}
+
+.project-list {
+    display: flex;
+    flex-direction: column;
+    gap: 20vh;
+}
+
+.project-item {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    align-items: center;
+}
+
+.project-item:nth-child(even) {
+    align-items: flex-end;
+}
+
+.project-item:nth-child(odd) {
+    align-items: flex-start;
+}
+
+.project-image-wrapper {
+    width: 70vw;
+    height: 60vh;
+    overflow: hidden;
+    position: relative;
+    border: 2px solid var(--text-color);
+    box-shadow: 0 0 15px var(--text-color);
+    filter: sepia(1) hue-rotate(90deg) contrast(1.5); /* Make image look green/retro */
+    transition: filter 0.3s ease;
+}
+
+.project-image-wrapper:hover {
+    filter: sepia(1) hue-rotate(250deg) contrast(1.5); /* Turns pinkish on hover */
+    border-color: var(--accent);
+    box-shadow: 0 0 20px var(--accent);
+}
+
+.project-image {
+    width: 100%;
+    height: 120%;
+    object-fit: cover;
+}
+
+.project-info h3 {
+    font-family: var(--font-heading);
+    font-size: 1.2rem;
+    margin-bottom: 0.5rem;
+    text-shadow: 0 0 5px var(--text-color);
+}
+
+.project-info p {
+    font-family: var(--font-body);
+    font-size: 1.5rem;
+    color: var(--text-color);
+}
+
+/* Contact Section */
+.contact {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+.contact-title {
+    font-family: var(--font-heading);
+    font-size: clamp(2rem, 5vw, 4rem);
+    text-shadow: 2px 2px 0px var(--cyan), -2px -2px 0px var(--accent);
+}
+
+.contact-email {
+    font-size: clamp(2rem, 4vw, 3rem);
+    color: var(--text-color);
+    text-decoration: none;
+    margin-top: 2rem;
+    text-shadow: 0 0 10px var(--text-color);
+}
+
+.contact-email:hover {
+    color: var(--accent);
+    text-shadow: 0 0 15px var(--accent);
+}
+
+.footer {
+    position: absolute;
+    bottom: 2rem;
+    font-size: 1.2rem;
+}
